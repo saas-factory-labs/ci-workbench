@@ -4,7 +4,7 @@
 // containers and needs no database, cache or other infrastructure.
 var builder = DistributedApplication.CreateBuilder(args);
 
-var web = builder.AddProject<Projects.CIWorkbench_Web>("web")
+var web = builder.AddDotnetProject("web", "../CIWorkbench.Web/CIWorkbench.Web.csproj")
     .WithHttpHealthCheck("/ready");
 
 // Optional GitHub token. Set it once, outside source control (never in appsettings*.json):

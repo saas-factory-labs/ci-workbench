@@ -1,14 +1,14 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.4">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <UserSecretsId>ci-workbench-apphost</UserSecretsId>
-    <!-- The Aspire SDK manages its own package versions. -->
+    <!-- Aspire versions are pinned here so the optional AppHost stays out of central package management. -->
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
     <IsPackable>false</IsPackable>
-    <!-- The AppHost runs the dashboard and orchestrator from NuGet packages; the optional Aspire CLI bundle is not required. -->
-    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+    <!-- Since Aspire 17 the dashboard and orchestrator come from the Aspire CLI bundle, so running the AppHost needs the matching Aspire CLI. -->
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\CIWorkbench.Web\CIWorkbench.Web.csproj" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
   </ItemGroup>
 </Project>
